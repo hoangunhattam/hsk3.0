@@ -141,7 +141,7 @@
       <input type="password" id="lockPasswordInput" placeholder="Nhập mật khẩu..." autocomplete="off">
       <button class="lock-eye-btn" id="lockEyeBtn" type="button" aria-label="Hiện mật khẩu" title="Hiện mật khẩu"></button>
     </div>
-    <label class="lock-remember"><input type="checkbox" id="lockRemember" checked> Ghi nhớ đăng nhập</label>
+    <label class="lock-remember"><input type="checkbox" id="lockRemember" checked> Ghi nhớ đăng nhập 7 ngày</label>
     <button id="lockSubmitBtn" type="button">🔓 Mở tài liệu</button>
     <div class="lock-error" id="lockError"></div>
   </div>
@@ -187,9 +187,9 @@ function unlockApp(){
   try{ sessionStorage.setItem('hnnt_hsk1_tonghop_unlocked','1'); }catch(e){}
 }
 /* ---- Ghi nhớ đăng nhập (localStorage, riêng cho từng cấp HSK) ----
-   Lưu chữ ký của mật khẩu + hạn dùng 30 ngày. Khi đổi mật khẩu, chữ ký thay đổi → học viên phải nhập lại. */
+   Lưu chữ ký của mật khẩu + hạn dùng 7 ngày. Khi đổi mật khẩu, chữ ký thay đổi → học viên phải nhập lại. */
 const REMEMBER_KEY = 'hnnt_hsk1_tonghop_remember';
-const REMEMBER_DAYS = 30;
+const REMEMBER_DAYS = 7;
 const LOCK_SIG = LOCK_CODES.reduce((a,c,i)=>(a*31 + c*(i+7)) % 1000000007, 17);
 function rememberLogin(){
   try{ localStorage.setItem(REMEMBER_KEY, JSON.stringify({sig:LOCK_SIG, exp:Date.now()+REMEMBER_DAYS*864e5})); }catch(e){}
@@ -197,7 +197,7 @@ function rememberLogin(){
 function isRemembered(){
   try{
     const d = JSON.parse(localStorage.getItem(REMEMBER_KEY)||'null');
-    if(d && d.sig===LOCK_SIG && d.exp>Date.now()){ rememberLogin(); return true; } // còn hạn → gia hạn thêm 30 ngày
+    if(d && d.sig===LOCK_SIG && d.exp>Date.now() && d.exp<=Date.now()+REMEMBER_DAYS*864e5) return true; // còn hạn 7 ngày kể từ lần nhập mật khẩu (không tự gia hạn)
   }catch(e){}
   return false;
 }
