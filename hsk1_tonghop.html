@@ -123,6 +123,11 @@
   }
   .lock-box button:hover{background:var(--green-dark);}
   .lock-error{color:#c0392b; font-size:12px; margin-top:8px; min-height:16px;}
+  .lock-remember{display:flex; align-items:center; gap:8px; justify-content:center; margin:2px 0 12px; font-size:12.5px; color:#4d6a58; cursor:pointer; user-select:none;}
+  .lock-remember input{width:16px !important; height:16px; margin:0 !important; padding:0 !important; accent-color:var(--green); cursor:pointer;}
+  .logout-btn{margin-left:auto; background:rgba(255,255,255,.15); border:none; color:#fff; font-size:12.5px; padding:7px 11px; border-radius:8px; cursor:pointer; font-family:inherit; white-space:nowrap;}
+  .logout-btn:hover{background:rgba(255,255,255,.28);}
+  .logout-btn + .menu-toggle{margin-left:8px;}
 </style>
 </head>
 <body>
@@ -136,6 +141,7 @@
       <input type="password" id="lockPasswordInput" placeholder="Nhập mật khẩu..." autocomplete="off">
       <button class="lock-eye-btn" id="lockEyeBtn" type="button" aria-label="Hiện mật khẩu" title="Hiện mật khẩu"></button>
     </div>
+    <label class="lock-remember"><input type="checkbox" id="lockRemember" checked> Ghi nhớ đăng nhập</label>
     <button id="lockSubmitBtn" type="button">🔓 Mở tài liệu</button>
     <div class="lock-error" id="lockError"></div>
   </div>
@@ -148,6 +154,7 @@
       <h1>Ôn tập &amp; Kiểm tra tổng hợp · HSK1</h1>
       <p>新HSK教程1 · Phiên âm · Chữ Hán · Bộ thủ · Bài 1–15 · Hoa Ngữ Nhất Tâm</p>
     </div>
+    <button class="logout-btn" id="logoutBtn" type="button" title="Đăng xuất (dùng khi học trên máy dùng chung)">🔒 Đăng xuất</button>
     <button class="menu-toggle" id="menuToggle" aria-label="Mở danh sách bài">☰</button>
   </header>
 
@@ -179,10 +186,30 @@ function unlockApp(){
   document.getElementById('appRoot').style.display = 'flex';
   try{ sessionStorage.setItem('hnnt_hsk1_tonghop_unlocked','1'); }catch(e){}
 }
+/* ---- Ghi nhớ đăng nhập (localStorage, riêng cho từng cấp HSK) ----
+   Lưu chữ ký của mật khẩu + hạn dùng 30 ngày. Khi đổi mật khẩu, chữ ký thay đổi → học viên phải nhập lại. */
+const REMEMBER_KEY = 'hnnt_hsk1_tonghop_remember';
+const REMEMBER_DAYS = 30;
+const LOCK_SIG = LOCK_CODES.reduce((a,c,i)=>(a*31 + c*(i+7)) % 1000000007, 17);
+function rememberLogin(){
+  try{ localStorage.setItem(REMEMBER_KEY, JSON.stringify({sig:LOCK_SIG, exp:Date.now()+REMEMBER_DAYS*864e5})); }catch(e){}
+}
+function isRemembered(){
+  try{
+    const d = JSON.parse(localStorage.getItem(REMEMBER_KEY)||'null');
+    if(d && d.sig===LOCK_SIG && d.exp>Date.now()){ rememberLogin(); return true; } // còn hạn → gia hạn thêm 30 ngày
+  }catch(e){}
+  return false;
+}
+function logoutApp(){
+  try{ localStorage.removeItem(REMEMBER_KEY); sessionStorage.removeItem('hnnt_hsk1_tonghop_unlocked'); }catch(e){}
+  location.reload();
+}
 function tryUnlock(){
   const input = document.getElementById('lockPasswordInput');
   const errEl = document.getElementById('lockError');
   if(checkLockPassword(input.value)){
+    if(document.getElementById('lockRemember').checked) rememberLogin();
     unlockApp();
   } else {
     errEl.textContent = '❌ Sai mật khẩu, vui lòng thử lại.';
@@ -210,7 +237,8 @@ setEyeIcon(document.getElementById('lockPasswordInput'), document.getElementById
 document.getElementById('lockSubmitBtn').addEventListener('click', tryUnlock);
 document.getElementById('lockPasswordInput').addEventListener('keydown', function(e){ if(e.key==='Enter') tryUnlock(); });
 try{
-  if(sessionStorage.getItem('hnnt_hsk1_tonghop_unlocked')==='1') unlockApp();
+  if(sessionStorage.getItem('hnnt_hsk1_tonghop_unlocked')==='1' || isRemembered()) unlockApp();
+  document.getElementById('logoutBtn').addEventListener('click', logoutApp);
 }catch(e){}
 
 // Danh sách các mục ôn tập (Phiên âm / Chữ Hán / 214 Bộ thủ / Bài 1-15 / Ôn tập tổng) — chỉ đổi ở đây nếu cần cập nhật tên file/tiêu đề
