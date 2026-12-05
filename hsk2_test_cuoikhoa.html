@@ -522,9 +522,9 @@ const w_p1Data = [
 ];
 
 const w_p2Data = [
-  {num:56, group:'W2', zh:'我到（　　）校门口了，你呢？', py:'Wǒ dào (　　) xué xiào ménkǒu le, nǐ ne?', answer:'学'},
+  {num:56, group:'W2', zh:'我到（　　）校门口了，你呢？', py:'Wǒ dào (　　) xiào ménkǒu le, nǐ ne?', answer:'学'},
   {num:57, group:'W2', zh:'这次考试他考了第一（　　）。', py:'Zhè cì kǎoshì tā kǎole dì-yī (　　).', answer:'名'},
-  {num:58, group:'W2', zh:'电影院（　　）面开了一家大超市。', py:'Diànyǐngyuàn (　　) miàn kāile yì jiā dà chāoshì.', answer:'后'},
+  {num:58, group:'W2', zh:'电影院（　　）面开了一家大超市。', py:'Diànyǐngyuàn (　　) miàn kāile yì jiā dà chāoshì.', answer:'后/前/对/外/上/下'},
   {num:59, group:'W2', zh:'我是新来的，所以您（　　）能没见过我。', py:'Wǒ shì xīn lái de, suǒyǐ nín (　　) néng méi jiànguo wǒ.', answer:'可'},
   {num:60, group:'W2', zh:'都十点了，你（　　）什么还不去机场？', py:'Dōu shí diǎn le, nǐ (　　) shénme hái bú qù jīchǎng?', answer:'为'}
 ];
@@ -855,13 +855,13 @@ function gradeAll(){
     let given, ok;
     if(fillInput){
       given = (state[qnum] !== undefined ? state[qnum] : fillInput.value.trim());
-      ok = given === answer;
+      ok = answer.split('/').includes(given); // nhận nhiều đáp án, ngăn cách bằng /
       fillInput.classList.remove('ok','bad');
       fillInput.classList.add(ok?'ok':'bad');
       fillInput.disabled = true;
       const hint = box.querySelector('.fill-hint');
       if(hint){
-        if(!ok){ hint.textContent = `Đáp án đúng: ${answer}`; hint.classList.add('show'); }
+        if(!ok){ hint.textContent = `Đáp án đúng: ${answer.split('/').join(' / ')}`; hint.classList.add('show'); }
         else { hint.classList.remove('show'); }
       }
     } else {

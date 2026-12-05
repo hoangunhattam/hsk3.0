@@ -522,11 +522,11 @@ const w_p1Data = [
 ];
 
 const w_p2Data = [
-  {num:56, group:'W2', zh:'请问，这里有人懂汉（　　）吗？', py:'Qǐngwèn, zhèlǐ yǒu rén dǒng Hàn (　　) ma?', answer:'语'},
-  {num:57, group:'W2', zh:'过年了，很多人喜欢出（　　）旅游。', py:'Guònián le, hěn duō rén xǐhuan chū (　　) lǚyóu.', answer:'国'},
-  {num:58, group:'W2', zh:'快走吧，别让人等你太（　　）时间。', py:'Kuài zǒu ba, bié ràng rén děng nǐ tài (　　) shíjiān.', answer:'长'},
+  {num:56, group:'W2', zh:'请问，这里有人懂汉（　　）吗？', py:'Qǐngwèn, zhèlǐ yǒu rén dǒng Hàn (　　) ma?', answer:'语/字'},
+  {num:57, group:'W2', zh:'过年了，很多人喜欢出（　　）旅游。', py:'Guònián le, hěn duō rén xǐhuan chū (　　) lǚyóu.', answer:'国/去'},
+  {num:58, group:'W2', zh:'快走吧，别让人等你太（　　）时间。', py:'Kuài zǒu ba, bié ràng rén děng nǐ tài (　　) shíjiān.', answer:'长/多'},
   {num:59, group:'W2', zh:'你能告诉我他（　　）什么名字吗？', py:'Nǐ néng gàosu wǒ tā (　　) shénme míngzi ma?', answer:'叫'},
-  {num:60, group:'W2', zh:'不好意思，你名字里面的这个（　　）怎么读啊？', py:'Bù hǎoyìsi, nǐ míngzi lǐmiàn de zhège (　　) zì zěnme dú a?', answer:'字'}
+  {num:60, group:'W2', zh:'不好意思，你名字里面的这个（　　）怎么读啊？', py:'Bù hǎoyìsi, nǐ míngzi lǐmiàn de zhège (　　) zěnme dú a?', answer:'字'}
 ];
 
 /* ============ RENDER FUNCTIONS (dùng chung) ============ */
@@ -855,13 +855,13 @@ function gradeAll(){
     let given, ok;
     if(fillInput){
       given = (state[qnum] !== undefined ? state[qnum] : fillInput.value.trim());
-      ok = given === answer;
+      ok = answer.split('/').includes(given); // nhận nhiều đáp án, ngăn cách bằng /
       fillInput.classList.remove('ok','bad');
       fillInput.classList.add(ok?'ok':'bad');
       fillInput.disabled = true;
       const hint = box.querySelector('.fill-hint');
       if(hint){
-        if(!ok){ hint.textContent = `Đáp án đúng: ${answer}`; hint.classList.add('show'); }
+        if(!ok){ hint.textContent = `Đáp án đúng: ${answer.split('/').join(' / ')}`; hint.classList.add('show'); }
         else { hint.classList.remove('show'); }
       }
     } else {
