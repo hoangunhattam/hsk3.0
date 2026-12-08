@@ -266,7 +266,7 @@ table.vocab .hz{font-family:"Noto Sans SC","PingFang SC",sans-serif;}
       <tr><th style="width:30%">Mục</th><th>Nội dung</th></tr>
       <tr><td><b>1. Giới thiệu</b></td><td>Khoá học và kỳ thi HSK 3.0 mới.</td></tr>
       <tr><td><b>2. Học bù kiến thức</b></td><td>222 từ mới và 28 điểm ngữ pháp có ở HSK3 3.0 nhưng chưa học ở HSK3 cũ, chia theo 5 buổi. Mỗi buổi có bảng từ, flashcard, ngữ pháp và bài tập tự chấm.</td></tr>
-      <tr><td><b>3. Ôn thi</b></td><td>Cấu trúc đề HSK3 và HSKK3, câu mẫu từng phần, cách làm bài, luyện đặt câu theo tranh, 4 đề thi thử và link luyện HSKK.</td></tr>
+      <tr><td><b>3. Ôn thi</b></td><td>Cấu trúc đề HSK3 và HSKK3, câu mẫu từng phần, cách làm bài, luyện đặt câu theo tranh, 3 đề thi thử và link luyện HSKK.</td></tr>
       <tr><td><b>4. Tổng ôn</b></td><td>Ôn toàn bộ từ và ngữ pháp, lọc riêng những từ chưa thuộc.</td></tr>
     </table>
     <p class="small">Từ đã đánh dấu “đã thuộc” được lưu trên trình duyệt của bạn. Dùng cùng một máy và một trình duyệt để giữ tiến độ.</p>
@@ -314,12 +314,12 @@ table.vocab .hz{font-family:"Noto Sans SC","PingFang SC",sans-serif;}
       <tr><td>Đọc</td><td>30 câu</td><td>30 câu, 3 phần, 30 phút</td></tr>
       <tr><td>Viết</td><td>10 câu: sắp xếp câu + điền chữ</td><td>10 câu: điền chữ theo pinyin (61–65) + nhìn tranh đặt câu (66–70), 20 phút</td></tr>
       <tr><td>Điểm đậu</td><td>180/300</td><td>180/300, mỗi phần không dưới 60</td></tr>
-      <tr><td>Thi nói</td><td>HSKK sơ cấp, thi riêng</td><td>HSKK3 cùng cấp: 15 câu, đậu 60/100</td></tr>
+      <tr><td>Thi nói</td><td>HSKK sơ cấp, thi riêng</td><td>Bắt buộc thi kèm HSKK3: 15 câu, đậu 60/100</td></tr>
     </table>
   </div>
   <div class="card">
     <h3>Thi ở Việt Nam</h3>
-    <p>HSK 3.0 tại Việt Nam hiện thi <b>trên máy tính</b>, tuỳ điểm thi. Khi đăng ký, hỏi điểm thi về hình thức thi, lịch thi và việc đăng ký kèm HSKK3.</p>
+    <p>HSK 3.0 tại Việt Nam hiện thi <b>trên máy tính</b>, tuỳ điểm thi. Thi HSK3 bắt buộc kèm HSKK3 cùng cấp.</p>
   </div>
   <p class="sources">Nguồn: <a href="https://baovanhoa.vn/doi-song/ky-thi-nang-luc-tieng-trung-hsk-30-thay-the-ban-cu-tu-thang-12-248864.html" target="_blank">Báo Văn hoá</a> ·
   <a href="https://studycli.org/vi/hsk/the-new-hsk/" target="_blank">StudyCLI</a> ·
@@ -352,13 +352,12 @@ table.vocab .hz{font-family:"Noto Sans SC","PingFang SC",sans-serif;}
   </div>
   <div id="hsk3-tests">
   <div class="card">
-    <h3>4 đề thi thử</h3>
+    <h3>3 đề thi thử</h3>
     <p class="small">Bấm vào đề và nhập mật khẩu giáo viên cấp khi đến lượt làm đề. Làm đủ 83 phút, bấm giờ như thi thật.</p>
     <div class="test-grid">
       <button class="test-card" data-test="1"><b>Đề 1</b><span class="small">70 câu · 83 phút · 🔒 cần mật khẩu</span></button>
       <button class="test-card" data-test="2"><b>Đề 2</b><span class="small">70 câu · 83 phút · 🔒 cần mật khẩu</span></button>
-      <button class="test-card" data-test="3"><b>Đề 3 · 样卷</b><span class="small">Đề mẫu chính thức · 🔒 cần mật khẩu</span></button>
-      <button class="test-card" data-test="4"><b>Đề cuối khoá</b><span class="small">Làm như thi thật · 🔒 cần mật khẩu</span></button>
+      <button class="test-card" data-test="4"><b>Đề 3</b><span class="small">70 câu · 83 phút · 🔒 cần mật khẩu</span></button>
     </div>
   </div>
   </div>
@@ -985,7 +984,7 @@ function buildSkill(S){
   const tabs = subTabs([
     {label:'① Giới thiệu chung', node:intro},
     {label:'② Luyện tập', node:practice},
-    {label:'③ Đề mẫu', node:tests}
+    {label:'③ Đề thi thử', node:tests}
   ]);
   tabs.firstChild.classList.add('main-tabs');
   page.appendChild(tabs);
@@ -995,7 +994,6 @@ function buildSkill(S){
 const TESTS = {
   '1': {p:'hsk3test1', u:'https://hoangunhattam.github.io/hsk3.0/hsk3_test_1.html'},
   '2': {p:'hsk3test2', u:'https://hoangunhattam.github.io/hsk3.0/hsk3_test_2.html'},
-  '3': {p:'hsk3test3', u:'https://hoangunhattam.github.io/hsk3.0/hsk3_test_3.html'},
   '4': {p:'hsk3test',  u:'https://hoangunhattam.github.io/hsk3.0/hsk3_test_cuoikhoa.html'}
 };
 document.querySelectorAll('.test-card[data-test]').forEach(c=>{
